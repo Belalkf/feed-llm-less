@@ -6,7 +6,18 @@ Big projects are easy to overfeed to an AI. Feed LLM Less lists your local files
 
 ![A demo report with made-up project files](https://github.com/Belalkf/feed-llm-less/raw/main/docs/preview.png)
 
-## Add it to your agent
+## Install in Codex
+
+Install the plugin with the Codex CLI. The first command adds the GitHub repo to your plugin sources.
+
+```sh
+codex plugin marketplace add Belalkf/feed-llm-less
+codex plugin add feed-llm-less@feed-llm-less-tools
+```
+
+Open a new Codex chat after installing. To scan a repo, the skill also needs the `feed-llm-less` command. Install it once with `python3 -m pip install feed-llm-less` in your chosen Python environment, then make the command available to Codex. The plugin can also work from a saved report when the command is missing.
+
+## Add the skill to another agent
 
 ```sh
 npx skills add Belalkf/feed-llm-less

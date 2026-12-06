@@ -1,0 +1,33 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "feed-llm-less",
+  "version": "0.1.0",
+  "description": "Find which local files to read first for a code change.",
+  "license": "MIT",
+  "extensions": {
+    "com.openai": {
+      "requires_local_executor": true,
+      "interface": {
+        "displayName": "Feed LLM Less",
+        "shortDescription": "Find which local files to read first for a code change.",
+        "category": "Developer Tools",
+        "defaultPrompt": [
+          "Use Feed LLM Less to plan a small review of this Git repo."
+        ],
+        "longDescription": "Start a code review with a short list of local files. Measure files and build a review request using the Feed LLM Less command. Scans stay local and leave project files alone.",
+        "websiteURL": "https://github.com/Belalkf/feed-llm-less",
+        "supportURL": "https://github.com/Belalkf/feed-llm-less/issues",
+        "brandColor": "#364967",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      }
+    }
+  },
+  "repository": "https://github.com/Belalkf/feed-llm-less",
+  "keywords": [
+    "code-review",
+    "git",
+    "python",
+    "codex-plugin"
+  ]
+}

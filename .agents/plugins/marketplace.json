@@ -1,0 +1,20 @@
+{
+  "name": "feed-llm-less-tools",
+  "interface": {
+    "displayName": "Feed LLM Less"
+  },
+  "plugins": [
+    {
+      "name": "feed-llm-less",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

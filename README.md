@@ -39,7 +39,7 @@ The demo uses made-up files. To review your own project, pass its Git root folde
 python3 -m feed_llm_less /path/to/project
 ```
 
-Pick files in the report, add what you want to change, and copy the request into your coding agent. It can suggest keeping a file together, splitting it, combining small files, or simply reading less at once.
+Pick files in the report, add what you want to change, and copy the request into your coding agent. Ask it to split files by job, combine related fragments, or shorten code and docs while keeping useful details. Ask for review only if you want findings before edits.
 
 For a command you can run from any folder, see [installation and everyday use](https://github.com/Belalkf/feed-llm-less/blob/main/docs/usage.md).
 

@@ -1,6 +1,7 @@
 """A short review request for an agent, without source text."""
 
 import json
+from heapq import nsmallest
 
 GUIDANCE = (
     "Review responsibilities for this task before editing. Size is a review signal, never a split rule. "
@@ -12,6 +13,8 @@ GUIDANCE = (
     "Do not invent destination names from size alone. Add regressions for defects; verify affected "
     "behavior and imports after changes. Report actual checks and remaining gaps. "
     "Read only the needed parts when splitting would make the code harder to follow. "
+    "Count repeated work on a real or small made-up task when it matters. Prefer an existing simple method; "
+    "check the same results, errors and Stop behavior before claiming a gain. "
     "Do not claim token savings without task-level before/after measurements."
 )
 
@@ -59,9 +62,17 @@ def introduction(report):
     return "\n".join(result)
 
 
+def starter_indices(rows):
+    return nsmallest(12, range(len(rows)), key=lambda index: priority(rows[index]))
+
+
 def briefing(report, rows=None):
-    candidates = sorted(report["rows"] if rows is None else rows, key=priority)
-    picked = candidates[:12]
+    candidates = report["rows"] if rows is None else list(rows)
+    return format_briefing(report, candidates, starter_indices(candidates))
+
+
+def format_briefing(report, candidates, indices):
+    picked = [candidates[index] for index in indices]
     result = [introduction(report)]
     if report.get("task"):
         result.append("User task: " + json.dumps(report["task"], ensure_ascii=True))

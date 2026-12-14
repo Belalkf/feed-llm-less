@@ -55,17 +55,18 @@ def measure(root, relative, max_bytes, deadline):
                 if b"\0" in chunk:
                     return None, "binary or non-UTF-8"
                 decoder.decode(chunk)
-                # CRLF is one line ending, even when split between read chunks.
-                for byte in chunk:
-                    if byte in (10, 13):
-                        if byte != 10 or not previous_cr:
-                            lines += 1
-                        longest = max(longest, current)
-                        current = 0
-                    else:
-                        current += 1
-                    previous_cr = byte == 13
-                    last = byte
+                # Count line endings in chunks, without a Python loop over bytes.
+                last = chunk[-1]
+                if previous_cr and chunk.startswith(b"\n"):
+                    chunk = chunk[1:]
+                previous_cr = last == 13
+                parts = chunk.replace(b"\r\n", b"\n").replace(b"\r", b"\n").split(b"\n")
+                if len(parts) == 1:
+                    current += len(parts[0])
+                else:
+                    lines += len(parts) - 1
+                    longest = max(longest, current + len(parts[0]), max(map(len, parts)))
+                    current = len(parts[-1])
             decoder.decode(b"", final=True)
         except UnicodeDecodeError:
             return None, "binary or non-UTF-8"

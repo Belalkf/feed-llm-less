@@ -30,6 +30,8 @@ class StarterSelectionTests(unittest.TestCase):
         self.assertEqual(calls.call_count, len(report["rows"]))
         self.assertEqual(data["default_rows"], starter_indices(report["rows"]))
         self.assertEqual(data["briefing"], briefing(report))
+        self.assertIn("Count repeated work", data["guidance"])
+        self.assertEqual(data["briefing"].count("Count repeated work"), 1)
 
     def test_explicit_iterable_stays_bounded(self):
         report = report_with_rows(30)

@@ -13,6 +13,8 @@ GUIDANCE = (
     "Do not invent destination names from size alone. Add regressions for defects; verify affected "
     "behavior and imports after changes. Report actual checks and remaining gaps. "
     "Read only the needed parts when splitting would make the code harder to follow. "
+    "Count repeated work on a real or small made-up task when it matters. Prefer an existing simple method; "
+    "check the same results, errors and Stop behavior before claiming a gain. "
     "Do not claim token savings without task-level before/after measurements."
 )
 

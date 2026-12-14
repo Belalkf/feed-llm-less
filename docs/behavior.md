@@ -37,4 +37,4 @@ By default, rows include hints based on paths and file formats, without reading 
 
 The copied request includes scan gaps, measurement limits and a reminder to read current source, project rules, callers, shared state, interfaces and tests. A fingerprint does not prove that code is correct or still current. The report stays a saved snapshot. The tool does not run an agent, parse code or change its structure. Token savings have not been measured.
 
-Shared instructions appear once per request. File entries contain quoted paths, measurements, fingerprints and format warnings. Expandable table details keep navigation hints out of the copied request. Fixed rules build the request; the receiving agent supplies code understanding after reading the source.
+Shared instructions appear once per request. File entries contain quoted paths, measurements, fingerprints and format warnings. Expandable table details keep navigation hints out of the copied request. The request also asks the agent to count real repeated work and compare the same behavior before claiming a gain. Fixed rules build the request; the receiving agent supplies code understanding after reading the source.

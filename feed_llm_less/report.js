@@ -36,8 +36,20 @@ function requestFacts(row) {
   if (row.review?.action === "check-owner") facts.push("Path hint: check the format or tool that creates this file before changing it.");
   return facts.join("\n");
 }
+function scanSelectedRows() {
+  return report.rows.filter((row, index) => selected.has(index));
+}
+function chosenRows() {
+  if (!selected.size) return [];
+  // Read only picked rows for a small selection, in the original report order.
+  // Keep the linear scan when sorting many picked indices would cost more.
+  if (selected.size * Math.log2(Math.max(2, selected.size)) < report.rows.length) {
+    return [...selected].sort((a, b) => a - b).map(index => report.rows[index]);
+  }
+  return scanSelectedRows();
+}
 function updateRequest() {
-  const chosen = report.rows.filter((row, index) => selected.has(index));
+  const chosen = chosenRows();
   const rows = chosen.length ? chosen : (report.default_rows || []).map(index => report.rows[index]);
   $("count").textContent = `${fmt(visible.length)} match · ${fmt(chosen.length)} selected`;
   $("brief-count").textContent = chosen.length ? `Request includes all ${chosen.length} selected files, including hidden selections.` : `Starter request: ${rows.length} of ${report.rows.length} measured files, across all projects regardless of table filters. Select files to change its scope.`;

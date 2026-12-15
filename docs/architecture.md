@@ -21,7 +21,7 @@ File size is a reason to look, not a reason to split. Split when separate jobs m
 
 There are no language parsers. Path and format hints are starting points for review and work the same way across languages. Nearby-file links are navigation help, not a map of code dependencies. The tool is written in Python but can measure readable text in other languages.
 
-The report's JavaScript stays together because filters, selection and page state form one small job. Revisit that choice if a separate interaction grows. HTML, CSS and JavaScript have separate source files and are bundled into one report. Keep CSS readable, with normal rule blocks rather than long compressed lines. No current authored file needs an exception to the 150-line limit. Example screenshots are image assets, not source files.
+The report's JavaScript stays together because filters, selection and page state form one small job. Revisit that choice if a separate interaction grows. The [selection review](report-selection-review.md) records why small selections read picked rows directly and large selections keep a linear scan. HTML, CSS and JavaScript have separate source files and are bundled into one report. Keep CSS readable, with normal rule blocks rather than long compressed lines. No current authored file needs an exception to the 150-line limit. Example screenshots are image assets, not source files.
 
 ## Distribution
 

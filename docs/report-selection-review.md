@@ -1,0 +1,25 @@
+# Report selection review — December 15
+
+A report can have up to 100,000 measured paths. Typing a goal or choosing one file used to search every row again, even if nothing was picked. The request now reads only picked indices for small selections. Sorting these indices keeps the original report order, including hidden picks. For large selections, the old linear scan stays. The starter scope, page filters and file facts do not change.
+
+## Local checks
+
+Linux, Node 22.16.0 and Python 3.13.5. All 17 report tests passed using the existing in-memory document and actual rendered demo. The copied source and existing test files match their GitHub blob hashes. New tests cover out-of-order picks, hidden files, task edits, deselection, clearing and dense selections across pages.
+
+The following medians measure only the selection helper on 100,000 made-up rows, not drawing, copying or browser response time. Seven alternating rounds used 300 calls per small selection and 30 per large selection. Old and new rows matched in order for each workload. Both large-selection paths call the same linear scan.
+
+| Picked rows | Old (ms) | New (ms) |
+| ---: | ---: | ---: |
+| 0 | 1.176 | <0.001 |
+| 12 | 1.527 | 0.002 |
+| 250 | 2.026 | 0.025 |
+| 10,000 | 1.925 | 1.948 |
+| 100,000 | 3.994 | 4.134 |
+
+A separate filter-loop rewrite slowed narrow searches in an isolated test. It was not kept. The change does not claim token savings or a fixed browser speedup.
+
+## Remaining checks
+
+Use the full checkout and its installed tools. Run the existing Python, Node and package checks from Contributing, then open a made-up report with both a small and a large selection in the Mac browser. Check hidden picks, changing the task, clear and copy. Do not download new test tools just for this review. No visual or installed-package result is claimed here.
+
+This work is separate from the open chunk measurement and starter-selection review in PR #9.

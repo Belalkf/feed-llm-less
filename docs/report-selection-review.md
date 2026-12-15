@@ -27,3 +27,7 @@ PR #9 merged during this review. With its exact new briefing and renderer source
 ## Mac browser result
 
 At `2c0de2b`, 61 Python and 17 Node checks passed. In installed headless Chromium 159.0.8154.59, a made-up 30-file report kept a hidden pick, updated the request after a task edit, copied the request through a test clipboard substitute, selected all 30 files and cleared all picks. The test removed the disposable repository after closing its browser. The full Treaner and Optize tracked inventories completed without read errors.
+
+## Mac package check
+
+At `292dc89`, the public-source guard reviewed 69 tracked text files with zero findings. Python 3.12.16 and the installed setuptools and wheel built both local archives from a clean Git snapshot. The checker rebuilt the source archive with the package index off. Both wheels contained the report assets and passed installed version, JSON, plan and static report commands in a disposable environment. The temporary packages and environment were removed.

@@ -23,3 +23,7 @@ A separate filter-loop rewrite slowed narrow searches in an isolated test. It wa
 Use the full checkout and its installed tools. Run the existing Python, Node and package checks from Contributing, then open a made-up report with both a small and a large selection in the Mac browser. Check hidden picks, changing the task, clear and copy. Do not download new test tools just for this review. No visual or installed-package result is claimed here.
 
 PR #9 merged during this review. With its exact new briefing and renderer sources, the 17 report checks and three starter selection tests passed again. Keep both changes; there were no shared edited files.
+
+## Mac browser result
+
+At `2c0de2b`, 61 Python and 17 Node checks passed. In installed headless Chromium 159.0.8154.59, a made-up 30-file report kept a hidden pick, updated the request after a task edit, copied the request through a test clipboard substitute, selected all 30 files and cleared all picks. The test removed the disposable repository after closing its browser. The full Treaner and Optize tracked inventories completed without read errors.

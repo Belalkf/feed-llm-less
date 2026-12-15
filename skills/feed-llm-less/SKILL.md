@@ -26,6 +26,8 @@ If the command is missing, use a source copy or install the Python package as de
 - **Shorten** by removing repeats, filler, and old detail that has no future use. Keep the commands people need, reasons for decisions, safety limits, useful examples, and unique test evidence. Move detail to an existing reference when it still matters. For code, prefer a clearer existing path with the same behavior.
 - **Combine or keep** files when they serve one job. Let that job guide the edit. Keep generated files and connected formats intact where needed.
 
+- **Reduce repeated work** when a review shows a real cost. Follow the normal path from input to output and count repeated calls, reads or setup. Choose an existing simple method first. Check the same results, order, errors and Stop behavior, including a difficult input. Use Solve With Less if it is already available; it is not required. Measure the same task before and after, or state that the gain is not measured. Do not remove distinct tests just because they look alike.
+
 Review the full diff and run relevant checks. Report what changed, the measured size where useful, and what remains unchecked. Keep unrelated work and originals intact.
 
 The scanner reads local files and prepares a request. Only the agent makes edits the user authorized.

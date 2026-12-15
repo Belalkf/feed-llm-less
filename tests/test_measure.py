@@ -36,6 +36,22 @@ class MeasurementTests(unittest.TestCase):
         row, reason = self.count(b"x" * 65535 + "é".encode())
         self.assertEqual(row["longest_line"], 65537)
 
+    def test_long_lines_and_dense_endings_across_chunks(self):
+        cases = [
+            (b"x" * 65535 + b"\r\n", 1, 65535),
+            (b"x" * 65535 + b"\r\n\n", 2, 65535),
+            (b"x" * 65535 + b"\r\n" + b"y" * 131073, 2, 131073),
+            (b"\r" * 65536 + b"\n", 65536, 0),
+            (b"\n" * 65536 + b"\r", 65537, 0),
+            (b"a\v\fb", 1, 4),
+        ]
+        for content, lines, longest in cases:
+            with self.subTest(lines=lines, longest=longest):
+                row, reason = self.count(content, cap=len(content))
+                self.assertIsNone(reason)
+                self.assertEqual((row["lines"], row["longest_line"], row["bytes"]),
+                                 (lines, longest, len(content)))
+
     def test_non_text_and_read_limit_not_treated_as_small_files(self):
         for content in [b"x\0", b"\xff", b"\xc3"]:
             self.assertEqual(self.count(content), (None, "binary or non-UTF-8"))

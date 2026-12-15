@@ -2,12 +2,14 @@
 
 import json
 from pathlib import Path
-from .briefing import briefing, introduction, priority
+from .briefing import format_briefing, introduction, starter_indices
 
 
 def render(report):
-    report = dict(report, briefing=briefing(report), guidance=introduction(report),
-                  default_rows=sorted(range(len(report["rows"])), key=lambda i: priority(report["rows"][i]))[:12])
+    rows = report["rows"]
+    indices = starter_indices(rows)
+    report = dict(report, briefing=format_briefing(report, rows, indices), guidance=introduction(report),
+                  default_rows=indices)
     assets = Path(__file__).parent
     template = (assets / "report.html").read_text(encoding="utf-8")
     # JSON stays inert even when a repository filename contains HTML markup.

@@ -22,4 +22,4 @@ A separate filter-loop rewrite slowed narrow searches in an isolated test. It wa
 
 Use the full checkout and its installed tools. Run the existing Python, Node and package checks from Contributing, then open a made-up report with both a small and a large selection in the Mac browser. Check hidden picks, changing the task, clear and copy. Do not download new test tools just for this review. No visual or installed-package result is claimed here.
 
-This work is separate from the open chunk measurement and starter-selection review in PR #9.
+PR #9 merged during this review. With its exact new briefing and renderer sources, the 17 report checks and three starter selection tests passed again. Keep both changes; there were no shared edited files.

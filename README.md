@@ -15,7 +15,7 @@ codex plugin marketplace add Belalkf/feed-llm-less
 codex plugin add feed-llm-less@feed-llm-less-tools
 ```
 
-Open a new Codex chat after installing. To scan a repo, the skill also needs the `feed-llm-less` command. Install it once with `python3 -m pip install feed-llm-less` in your chosen Python environment, then make the command available to Codex. The plugin can also work from a saved report when the command is missing.
+Open a new Codex chat after installing. To scan a repo, the skill also needs the `feed-llm-less` command. Install it once with `python3 -m pip install feed-llm-less` in your chosen Python environment, then make the command available to Codex. The plugin can also work from a saved report when the command is missing. The published Python tool version 0.1.0 uses the earlier MIT license.
 
 ## Add the skill to another agent
 

@@ -33,4 +33,4 @@ Use a feature branch and pull request. Wait for current checks, resolve review t
 
 For an issue, include your OS, Python and Git versions, command, expected result, actual result, and exit code. Use made-up filenames and remove private details. Send security concerns through [SECURITY.md](SECURITY.md).
 
-Contributions use the project's MIT license. Be respectful and focus on useful changes. There is no promised response time or long-term support.
+Contributions use the project's MIT NON-AI license. Be respectful and focus on useful changes. There is no promised response time or long-term support.

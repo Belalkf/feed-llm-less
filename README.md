@@ -56,4 +56,4 @@ Reports include local paths and file details, so review them before sharing. Fil
 
 [Usage](https://github.com/Belalkf/feed-llm-less/blob/main/docs/usage.md) · [How scanning works](https://github.com/Belalkf/feed-llm-less/blob/main/docs/behavior.md) · [Support](https://github.com/Belalkf/feed-llm-less/blob/main/docs/readiness.md) · [Contributing](https://github.com/Belalkf/feed-llm-less/blob/main/CONTRIBUTING.md) · [Security](https://github.com/Belalkf/feed-llm-less/blob/main/SECURITY.md)
 
-Licensed under [MIT NON-AI](https://github.com/Belalkf/feed-llm-less/blob/main/LICENSE). Earlier releases keep their original MIT terms. The [license template](https://github.com/Belalkf/feed-llm-less/blob/main/LICENSE-TEMPLATE) keeps its author's notice.
+Licensed under [MIT NON-AI](https://github.com/Belalkf/feed-llm-less/blob/main/LICENSE). Earlier releases keep their original MIT terms. The plugin manifest calls the current license `LicenseRef-MIT-NON-AI`. The [license template](https://github.com/Belalkf/feed-llm-less/blob/main/LICENSE-TEMPLATE) keeps its author's notice.

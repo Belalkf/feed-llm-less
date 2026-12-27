@@ -1,9 +1,9 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "feed-llm-less",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Scan local Git files and guide focused cleanup.",
-  "license": "MIT",
+  "license": "LicenseRef-MIT-NON-AI",
   "extensions": {
     "com.openai": {
       "requires_local_executor": true,

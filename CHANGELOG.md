@@ -1,5 +1,9 @@
 # Changelog
 
+## Plugin 0.1.2
+
+- Show the current MIT NON-AI license in plugin metadata.
+
 ## 0.1.0
 
 - Start Feed LLM Less with its own name and history.
